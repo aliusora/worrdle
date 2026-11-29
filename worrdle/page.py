@@ -26,10 +26,12 @@ from worrdle.words import ACCEPTED_WORDS
 KEYBOARD_ROWS: list[str] = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 
 MARK_DISPLAY: dict[str, dict[str, str]] = {
-    CORRECT: {"color": "#4B9CD3", "symbol": "\u2713"},
-    PRESENT: {"color": "#FFD340", "symbol": "\u25cf"},
-    ABSENT: {"color": "#A2AAAD", "symbol": "\u2013"},
+    CORRECT: {"color": "#2E7D4F", "symbol": "\u2713"},
+    PRESENT: {"color": "#946B00", "symbol": "\u25cf"},
+    ABSENT: {"color": "#5B6670", "symbol": "\u2013"},
 }
+
+SCORED_TEXT_COLOR: str = "#FFFFFF"
 
 MESSAGES: dict[str, str] = {
     "too_short": "Not enough letters.",
@@ -95,7 +97,7 @@ def show_typed() -> None:
 
 
 def show_marks(row: int) -> None:
-    """Color one row's tiles and add each tile's symbol, from that guess's marks."""
+    """Color one row's tiles, turn their letters white, and add each tile's symbol."""
     if game is None:
         return
     marks: list[str] = game.marks[row]
@@ -103,11 +105,12 @@ def show_marks(row: int) -> None:
         display: dict[str, str] = MARK_DISPLAY[marks[col]]
         tile = web.page[f"tile-{row}-{col}"]
         tile.style["background-color"] = display["color"]
+        tile.style["color"] = SCORED_TEXT_COLOR
         tile.append(web.span(display["symbol"], classes=["symbol"]))
 
 
 def show_key_colors() -> None:
-    """Color each guessed key by the strongest mark its letter has earned."""
+    """Color each guessed key by the strongest mark its letter has earned, with white letters."""
     if game is None:
         return
 
@@ -115,6 +118,7 @@ def show_key_colors() -> None:
         mark: str = game.letter_status[letter]
         key = web.page[f"key-{letter}"]
         key.style["background-color"] = MARK_DISPLAY[mark]["color"]
+        key.style["color"] = SCORED_TEXT_COLOR
 
 
 def update_hint_button() -> None:
