@@ -13,7 +13,7 @@ CORRECT: str = "correct"
 PRESENT: str = "present"
 ABSENT: str = "absent"
 
-CAROLINA_BLUE_BOX: str = "\U0001f7e6"
+GREEN_BOX: str = "\U0001f7e9"
 YELLOW_BOX: str = "\U0001f7e8"
 WHITE_BOX: str = "\U00002b1c"
 
@@ -139,7 +139,7 @@ def share_text(puzzle_date: date, state: str, marks: list[list[str]]) -> str:
         squares: str = ""
         for mark in row:
             if mark == CORRECT:
-                squares += CAROLINA_BLUE_BOX
+                squares += GREEN_BOX
             elif mark == PRESENT:
                 squares += YELLOW_BOX
             else:

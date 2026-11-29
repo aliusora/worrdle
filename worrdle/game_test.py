@@ -361,7 +361,7 @@ def test_share_text_spec_example() -> None:
         [CORRECT, CORRECT, CORRECT, CORRECT, CORRECT],
     ]
     assert share_text(date(2026, 10, 5), "won", marks) == (
-        "Worrdle 2026-10-05 4/6\n⬜⬜⬜⬜⬜\n🟦🟦⬜⬜⬜\n🟦🟦🟦⬜⬜\n🟦🟦🟦🟦🟦"
+        "Worrdle 2026-10-05 4/6\n⬜⬜⬜⬜⬜\n🟩🟩⬜⬜⬜\n🟩🟩🟩⬜⬜\n🟩🟩🟩🟩🟩"
     )
 
 
@@ -384,4 +384,4 @@ def test_share_text_one_guess_win() -> None:
     game.submit_guess("study")
     assert len(game.guesses) == 1
     text: str = share_text(game.puzzle.puzzle_date, game.state, game.marks)
-    assert text == "Worrdle 2026-10-05 1/6\n🟦🟦🟦🟦🟦"
+    assert text == "Worrdle 2026-10-05 1/6\n🟩🟩🟩🟩🟩"
