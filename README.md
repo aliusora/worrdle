@@ -14,8 +14,8 @@ Type a five-letter word and press Enter. Each guess has to be a word in the game
 
 | Tile | Meaning |
 | --- | --- |
-| Carolina blue with ✓ | The letter is in the word and in the right spot. |
-| Yellow with ● | The letter is in the word but in a different spot. |
+| Green with ✓ | The letter is in the word and in the right spot. |
+| Gold with ● | The letter is in the word but in a different spot. |
 | Gray with – | The letter is not in the word. |
 
 After your fourth guess, a Hint button appears. Using it is optional. It tells you whether today's word is the jargon term or the plain-language one.
